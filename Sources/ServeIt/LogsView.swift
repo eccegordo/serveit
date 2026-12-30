@@ -1,3 +1,4 @@
+import ServeItCore
 import SwiftUI
 
 /// The Logs window: one tab per server, each showing its live console output.

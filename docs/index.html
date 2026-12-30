@@ -113,6 +113,9 @@
   <a href="#build">Build</a>
   <a href="#first-server">First server</a>
   <a href="#window">The window</a>
+  <a href="#lists">Lists</a>
+  <a href="#watcher">Watcher</a>
+  <a href="#claude">Claude</a>
   <a href="#menu-bar">Menu bar</a>
   <a href="#logs">Logs</a>
   <a href="#troubleshooting">Troubleshooting</a>
@@ -145,11 +148,11 @@ open build/ServeIt.app</code></pre>
   <h2>3. Start your first server</h2>
   <ol>
     <li>Click <strong>Add New Server</strong> at the bottom of the window. A new row appears
-      with a port already assigned (the first one is usually 8000).</li>
+      under My Servers with a port already assigned (the first one is usually 8000).</li>
     <li>Choose what to serve: click the folder button and pick a folder, or type a path
       such as <code>~/Sites/my-page</code> into the Folder field.</li>
     <li>Flip the row's switch <span class="on">on</span>.</li>
-    <li>Click <strong>Open in Browser</strong>. Your default browser opens
+    <li>Click <strong>Open</strong>. Your default browser opens
       <code>http://localhost:8000/</code>.</li>
   </ol>
   <p>If the folder contains an <code>index.html</code>, that page is shown. Otherwise you get a
@@ -167,12 +170,46 @@ open build/ServeIt.app</code></pre>
       <tr><td>On switch</td><td>Starts or stops the server for that row.</td></tr>
       <tr><td>Folder</td><td>The folder to serve. It is locked while the server is on; switch off to change it.</td></tr>
       <tr><td>Port</td><td>Assigned automatically when the row is created, skipping ports that are already taken.</td></tr>
-      <tr><td>Open in Browser</td><td>Opens the server's address. Available only while the server is on.</td></tr>
-      <tr><td>Logs</td><td>Opens the Logs window on that server's tab.</td></tr>
-      <tr><td>Trash</td><td>Stops the server and removes the row.</td></tr>
+      <tr><td>Open</td><td>Opens the server's address, starting the server first if it is off.</td></tr>
+      <tr><td>Star</td><td>Moves the row to Favorites, or back.</td></tr>
+      <tr><td>Terminal icon</td><td>Opens the Logs window on that server's tab.</td></tr>
+      <tr><td>Trash</td><td>Stops the server and removes the row. The files stay where they are.</td></tr>
       <tr><td>Add New Server</td><td>Adds a row with the next free port.</td></tr>
     </tbody>
   </table>
+</section>
+
+<section id="lists">
+  <h2>The lists</h2>
+  <table>
+    <thead>
+      <tr><th>List</th><th>What is in it</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Just Found</td><td>Sites the watcher saw change that aren't in another list. Opening one adds it to My Servers.</td></tr>
+      <tr><td>Favorites</td><td>Sites you starred. They start with ServeIt and keep their port.</td></tr>
+      <tr><td>From Claude</td><td>Sites Claude registered. They start with ServeIt and are cleared after a day unless you star them.</td></tr>
+      <tr><td>My Servers</td><td>Servers you added by hand. They start switched off.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="watcher">
+  <h2>Watching for changes</h2>
+  <p>Click <strong>Choose Folder to Watch…</strong> at the bottom of the window. Once a minute, ServeIt
+    checks the git repositories in that folder for websites with recent changes, committed or not.
+    New ones are tagged in the window and counted in red in the menu bar. Opening a site clears its alert.</p>
+  <p><strong>New means</strong> sets how recent a change has to be. Turn off <strong>Watch for git
+    changes</strong> to stop the checks and hide the alerts.</p>
+  <p class="note">A site needs an <code>index.html</code> that works without a build step.</p>
+</section>
+
+<section id="claude">
+  <h2>Sites from Claude</h2>
+  <p>Choose <strong>Copy Claude Setup Command</strong> from the menu bar item, then paste it into
+    Terminal and run it once. New Claude Code sessions can then register the websites they make and
+    give you a working link. If ServeIt is closed, it opens in the background.</p>
+  <p class="note">Put ServeIt in its permanent place first, because the command contains its path.</p>
 </section>
 
 <section id="menu-bar">
@@ -180,8 +217,10 @@ open build/ServeIt.app</code></pre>
   <p>ServeIt adds a server-rack icon to the menu bar at the top right of the screen. When servers
     are on, the number running is shown next to it.</p>
   <ul>
-    <li>Each server has a submenu with a <strong>Running</strong> toggle,
-      <strong>Open in Browser</strong>, and <strong>Show Logs</strong>.</li>
+    <li>New sites and changes are at the top. Choose one to open it.</li>
+    <li>Each server has a submenu with <strong>Open in Browser</strong>, a
+      <strong>Running</strong> toggle, and <strong>Show Logs</strong>.</li>
+    <li><strong>Open at Login</strong> starts ServeIt when you log in, so links keep working.</li>
     <li><strong>Stop All Servers</strong> switches everything off at once.</li>
     <li><strong>Open ServeIt Window</strong> brings the main window back after you close it.</li>
   </ul>
@@ -192,7 +231,7 @@ open build/ServeIt.app</code></pre>
 
 <section id="logs">
   <h2>Viewing logs</h2>
-  <p>Click <strong>Logs</strong> on any row to open the ServeIt Logs window. It has one tab per
+  <p>Click the terminal icon on any row to open the ServeIt Logs window. It has one tab per
     server, labelled with the port and folder name.</p>
   <ul>
     <li>Each page request appears as a line while it happens, and the view follows the newest line.</li>
@@ -211,7 +250,7 @@ open build/ServeIt.app</code></pre>
     <tbody>
       <tr><td>"Choose a folder to serve first."</td><td>The Folder field is empty. Pick a folder, then switch on.</td></tr>
       <tr><td>"Folder not found"</td><td>The path doesn't exist or is a file. Check the spelling or use the folder button.</td></tr>
-      <tr><td>"Port … is already in use"</td><td>Another program took the port after the row was created. Remove the row and add a new one to get a fresh port.</td></tr>
+      <tr><td>"Port … is already in use"</td><td>Another program took the port after the row was created. Quit that program, or remove the row and add it again to get a fresh port.</td></tr>
       <tr><td>"Could not start python3"</td><td>Install the Command Line Tools with <code>xcode-select --install</code>.</td></tr>
       <tr><td>A permission prompt</td><td>macOS asks before an app reads Desktop, Documents, or Downloads. Allow it to serve folders there.</td></tr>
       <tr><td>A blank or old Dock icon</td><td>macOS caches icons. Quit and reopen the app.</td></tr>
@@ -223,7 +262,7 @@ open build/ServeIt.app</code></pre>
   <h2>Good to know</h2>
   <ul>
     <li>Servers are reachable only from this Mac (<code>127.0.0.1</code>), not from other devices on your network.</li>
-    <li>Your rows are remembered between launches, but every server starts switched off.</li>
+    <li>Your rows are remembered between launches, but servers you added by hand start switched off.</li>
     <li>Quitting ServeIt stops all of its servers.</li>
     <li>This is a simple development server. Don't use it to host a public site.</li>
   </ul>
